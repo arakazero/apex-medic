@@ -2,7 +2,7 @@
 
 Fork the repository if you do not have write access. Follow the
 [local setup](README.md#run-locally) using your fork's clone URL, then create a
-branch from `main`. Open your pull request against `Thivas12/apex-medic:main`.
+branch from `main`. Open your pull request against `arakazero/apex-medic:main`.
 Use synthetic cases during development. SQLite needs no external services;
 Node 24 runs the JavaScript tests without npm dependencies.
 
