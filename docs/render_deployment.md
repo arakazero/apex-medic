@@ -46,7 +46,7 @@ or falls back to SQLite. Future migrations remain explicit admin commands.
 ## 2. Create the Render service
 
 1. Open [Render](https://dashboard.render.com/), sign in, and finish GitHub
-   authorization in your own browser. Grant access to `Thivas12/apex-medic`.
+   authorization in your own browser. Grant access to `arakazero/apex-medic`.
 2. Choose **New > Web Service** and select that repository.
 3. Apply these settings:
 

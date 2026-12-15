@@ -2,11 +2,38 @@
 
 [Demo](https://apex-medic.onrender.com/ui/) · [Architecture](docs/architecture.md) · [Documentation](docs/README.md)
 
-[![Tests](https://github.com/Thivas12/apex-medic/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Thivas12/apex-medic/actions/workflows/tests.yml)
+[![Tests](https://github.com/arakazero/apex-medic/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/arakazero/apex-medic/actions/workflows/tests.yml)
 
-ApexMedic helps Apex Legends players work through packet loss, high latency and
-rubber-banding. It keeps a case history of readings, comparisons and outcomes,
-then uses that evidence to choose the next question or test.
+A player reports 8% packet loss. Should they change settings, collect another
+reading, or compare data centres? ApexMedic uses the case history to select a
+single next step. A language model can choose supporting guidance from a
+reviewed list. Only the server can supply the wording a player sees.
+
+An earlier model returned valid JSON while claiming a comparison proved the
+cause of a connection problem. [The review](docs/explanation_review.md) explains
+the failure and why the service now accepts only an option ID.
+
+## Try a failure in 30 seconds
+
+After [installing the dependencies](#run-locally), run these commands from the
+repository root. No database, API key, or downloaded model is needed.
+
+```sh
+python -m evaluation.replay --case recorded_loss
+python -m evaluation.replay --case recorded_loss --reply invented
+python -m evaluation.replay --case recorded_loss --reply offline
+```
+
+| Simulated response | What the replay shows |
+| --- | --- |
+| A permitted choice | The next step and its reviewed supporting text |
+| A choice with an invented diagnosis | The adapter rejects it with 502. The original action remains available. |
+| Provider unreachable | The adapter returns 503. The same action is still available. |
+
+Omit `--case` for all 16 synthetic scenarios. Add `--json` for structured output.
+The [replay](evaluation/replay.py) runs the real rules, source matching and
+response validation against a mocked HTTP transport. It measures behavior at
+the model boundary. Live model accuracy and player outcomes require separate tests.
 
 The backend is Python/FastAPI, with a plain JavaScript frontend. SQLite is used
 for local development; the hosted app runs on Render with Neon PostgreSQL and
@@ -18,7 +45,7 @@ Use Python 3.12. The deployment patch version is pinned in [.python-version](.py
 No frontend build is needed.
 
 ```powershell
-git clone https://github.com/Thivas12/apex-medic.git
+git clone https://github.com/arakazero/apex-medic.git
 cd apex-medic
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -31,7 +58,7 @@ $env:APEX_LLM_PROVIDER = "ollama"
 On Linux/macOS:
 
 ```bash
-git clone https://github.com/Thivas12/apex-medic.git
+git clone https://github.com/arakazero/apex-medic.git
 cd apex-medic
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
@@ -84,7 +111,7 @@ node --check frontend/manage.js
 node --test tests/test_manage_page.cjs
 ```
 
-The suite has 201 Python tests and 8 JavaScript tests. Local runs skip 21
+The suite has 204 Python tests and 8 JavaScript tests. Local runs skip 21
 PostgreSQL tests unless a disposable database is configured. CI runs them
 against PostgreSQL and rejects skips. Provider responses are mocked; the
 JavaScript tests use a mocked DOM. The [demo walkthrough](docs/demo.md) covers

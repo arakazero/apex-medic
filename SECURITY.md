@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Use GitHub's [private vulnerability reporting form](https://github.com/Thivas12/apex-medic/security/advisories/new)
+Use GitHub's [private vulnerability reporting form](https://github.com/arakazero/apex-medic/security/advisories/new)
 when it is enabled. If the form is unavailable, open an issue titled
 "Security contact request" with no vulnerability details. The maintainer can
 then arrange a private reporting channel.
